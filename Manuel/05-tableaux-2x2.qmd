@@ -1,0 +1,89 @@
+# Tableaux $2\times2$ : Fisher, Yates et tailles d’effet {#sec-tableaux-2x2}
+
+## Un cas particulièrement lisible {#sec-notation-2x2}
+
+Un tableau $2\times2$ permet de comparer directement deux proportions. On le représente souvent ainsi, lorsque les rangées correspondent à deux groupes et la première colonne à l’événement d’intérêt :
+
+|  | Événement : oui | Événement : non |
+|---|---:|---:|
+| Groupe 1 | $a$ | $b$ |
+| Groupe 2 | $c$ | $d$ |
+
+Dans le tableau @tbl-mentorat, on peut poser $a=54$, $b=26$, $c=36$ et $d=84$. Cette notation est utile parce qu’elle rend explicite l’orientation de la comparaison : on compare le risque d’insertion dans le groupe mentoré à celui du groupe non mentoré. Inverser les rangées ou définir « non-insertion » comme événement inverse les rapports. Ce n’est pas une erreur, mais l’interprétation doit suivre le codage choisi.
+
+## Risque et risque relatif {#sec-risque-rr}
+
+Le **risque** est ici une proportion conditionnelle. Dans le groupe mentoré, le risque d’insertion est
+
+$$R_1=\frac{a}{a+b}=\frac{54}{80}=0{,}675.$$
+
+Dans le groupe non mentoré, il est $R_0=36/120=0{,}300$. Le **risque relatif** est alors
+
+$$RR=\frac{R_1}{R_0}=\frac{54/80}{36/120}=2{,}25. $$ {#eq-rr}
+
+Dans cet exemple, le taux d’insertion observé est 2,25 fois plus élevé dans le groupe mentoré que dans le groupe non mentoré. Cette phrase décrit les données observées; elle ne transforme pas une comparaison observationnelle en effet causal.
+
+Comme la loi d’échantillonnage d’un rapport est asymétrique, son intervalle de confiance se calcule sur l’échelle logarithmique, puis on revient à l’échelle d’origine :
+
+$$s_{\ln RR}=\sqrt{\frac{b}{a(a+b)}+\frac{d}{c(c+d)}},\qquad IC_{95\%}=\exp\left(\ln RR \pm 1{,}96\,s_{\ln RR}\right).$$
+
+Ici, l’intervalle va de 1,65 à 3,08 : il exclut nettement 1. La différence des deux proportions, $0{,}675-0{,}300=0{,}375$, a pour intervalle $[0{,}244 \,;\, 0{,}506]$.
+
+Le RR est particulièrement intuitif lorsque les rangées représentent une exposition ou une intervention et que l’on peut estimer les risques dans les deux groupes. Il ne convient pas de la même façon à une étude cas-témoins, où le nombre de cas et de non-cas est fixé par le plan d’échantillonnage.
+
+## Cotes et rapport de cotes {#sec-cotes-or}
+
+La **cote** d’insertion chez les personnes mentorées est $54/26=2{,}08$ : il y a environ 2,08 insertions pour une non-insertion dans ce groupe. Chez les personnes non mentorées, elle est $36/84=0{,}43$. Le **rapport de cotes** est
+
+$$OR=\frac{a/b}{c/d}=\frac{ad}{bc}=\frac{54\times84}{26\times36}=4{,}85. $$ {#eq-or}
+
+Son logarithme suit approximativement une loi normale centrée sur le logarithme du rapport de cotes de la population, avec l’erreur type de Woolf :
+
+$$s_{\ln OR}=\sqrt{\frac1a+\frac1b+\frac1c+\frac1d}=\sqrt{\frac1{54}+\frac1{26}+\frac1{36}+\frac1{84}}=0{,}311,$$
+
+ce qui donne $IC_{95\%}=\exp(\ln 4{,}85 \pm 1{,}96\times0{,}311)=[2{,}63 \,;\, 8{,}91]$. Le test de Fisher fournit aussi une estimation exacte (maximum de vraisemblance conditionnel), 4,80, avec un intervalle exact $[2{,}53 \,;\, 9{,}34]$, préférable avec de petits effectifs.
+
+Il ne faut pas lire $OR=4{,}85$ comme « 4,85 fois plus de probabilités ». Il s’agit de 4,85 fois les **cotes**. Lorsque l’événement est rare, RR et OR peuvent être proches; lorsque l’événement est courant, comme l’insertion à 67,5 %, l’OR s’éloigne souvent davantage de 1 que le RR. L’OR reste néanmoins central en régression logistique et dans les études cas-témoins.
+
+## $\chi^2$, correction de Yates et test exact de Fisher {#sec-fisher-yates}
+
+L’application offre plusieurs tests pour un $2\times2$.
+
+- Le $\chi^2$ de Pearson est le choix usuel lorsque les fréquences attendues sont suffisantes.
+- La correction de continuité de **Yates** modifie le $\chi^2$ pour un tableau $2\times2$; elle est plus conservatrice et peut réduire sensiblement la puissance avec de petits échantillons.
+- Le test exact de **Fisher** calcule la probabilité de tableaux compatibles avec les mêmes totaux marginaux. Il est particulièrement utile lorsque les effectifs sont faibles ou très déséquilibrés.
+
+Le principe du test de Fisher est simple. Une fois les marges fixées, la case $a$ détermine les trois autres ; sous l’indépendance, $a$ suit une loi **hypergéométrique** :
+
+$$P(a)=\frac{\binom{a+b}{a}\binom{c+d}{c}}{\binom{n}{a+c}}.$$
+
+La valeur-p bilatérale additionne les probabilités de tous les tableaux **aussi probables ou moins probables** que le tableau observé. L’exemple classique est la dégustation de thé de Fisher (1935) : une dame affirme reconnaître si le lait a été versé avant le thé ; sur huit tasses, dont quatre de chaque sorte, elle en identifie correctement six. Les effectifs attendus valent 2 dans chaque case, et l’approximation du $\chi^2$ n’est pas fiable : elle donne $p=0{,}157$, alors que le test exact donne $p=0{,}486$. Six réussites sur huit ne suffisent pas à écarter le hasard (@fig-c5-fisher).
+
+![Loi hypergéométrique de $a$ pour la dégustation de thé : le tableau observé ($a=3$) en rouge foncé ; les tableaux aussi probables ou moins probables en orangé.](images/c5-fisher.png){#fig-c5-fisher width="85%"}
+
+
+![Les valeurs-p comparées pour la dégustation de thé.](images/c5-fisher-cartes.png){#fig-c5-fisher-cartes width="100%"}
+
+
+Ces procédures ne sont pas un concours où il faut retenir la plus petite valeur-p. Examinez d’abord les attentes. Dans @tbl-mentorat, toutes sont largement supérieures à 5; le $\chi^2$ usuel est donc adéquat. Dans un petit tableau avec attentes faibles, préférez Fisher plutôt que de vous fier mécaniquement à l’approximation.
+
+Une cellule nulle n’empêche pas le test de Fisher. Elle rend toutefois le RR ou l’OR nul, infini ou non défini. L’application ajoute alors 0,5 à chaque case (correction de Haldane-Anscombe) et l’indique par un avertissement. Les valeurs ainsi obtenues sont à lire avec prudence : donnez priorité aux effectifs et aux proportions, et présentez l’estimation du rapport comme instable plutôt que de lui attribuer une précision illusoire.
+
+## Dans l’application {#sec-app-2x2}
+
+Deux onglets du menu **Analyse** concernent les tableaux $2\times2$.
+
+- **Test exact de Fisher** montre la loi hypergéométrique de $a$ en diagramme à barres : le tableau observé en rouge foncé, les tableaux aussi probables ou moins probables en orangé. Sous le graphique, des cartes (@fig-c5-fisher-cartes) comparent la valeur-p de Fisher (bilatérale et unilatérales), celle du $\chi^2$ sans correction et celle de Yates. Pour @tbl-mentorat, toutes sont inférieures à 0,001.
+- **Tableau 2 × 2 : risques et cotes** présente les proportions conditionnelles, leur différence, le risque relatif, les cotes et le rapport de cotes, chacun avec son intervalle de confiance et le détail du calcul (@fig-c5-risques).
+
+![L’onglet Tableau 2 × 2 : risques et cotes pour le tableau du mentorat (partie supérieure).](images/c5-risques.png){#fig-c5-risques width="100%"}
+
+
+L’événement interprété est toujours la **première colonne** et la comparaison se fait entre la première et la deuxième ligne. Pour @tbl-mentorat, placez donc « insertion : oui » en première colonne. Si vous échangez les lignes, le RR et l’OR deviennent leurs inverses : l’information est la même, mais la phrase de conclusion doit changer. Si vous échangez les colonnes, l’OR devient aussi son inverse, mais pas le RR : le risque relatif de non-insertion n’est pas l’inverse de celui de l’insertion.
+
+::: {.callout-tip}
+## À retenir
+
+Le $\chi^2$ répond à « les distributions diffèrent-elles? ». Le RR et l’OR répondent à « de combien les groupes diffèrent-ils, selon deux échelles distinctes? ». Rapportez des pourcentages avec l’un de ces indices; un rapport seul est rarement assez parlant.
+:::
+

@@ -1,0 +1,59 @@
+# Simuler pour comprendre {#sec-simulation}
+
+## Pourquoi simuler? {#sec-pourquoi-simuler}
+
+Une sortie unique — par exemple $V=0{,}369$ ou $\chi^2(1)=27{,}27$ — ne dit pas comment cette valeur se comporterait d’un échantillon à l’autre. L’onglet **Simulation** rend ces fluctuations visibles. Il propose deux simulations qui répondent à deux questions différentes :
+
+- **Sous l’indépendance (marges fixées)** : *quelles valeurs le seul hasard produirait-il si les deux variables étaient indépendantes?* C’est la logique du test.
+- **Rééchantillonnage (bootstrap)** : *de combien la statistique varierait-elle si l’on refaisait l’étude dans la même population?* C’est la logique de la précision d’une estimation.
+
+::: {.callout-important}
+## Deux simulations à ne pas confondre
+
+La simulation sous l’indépendance sert à **tester** : elle fournit une valeur-p de permutation. Le bootstrap sert à **estimer** : il fournit une erreur type et un intervalle percentile. Un intervalle bootstrap n’est pas un test d’indépendance, et une distribution sous l’indépendance ne dit rien de la précision d’un indice.
+:::
+
+## La simulation sous l’indépendance {#sec-simulation-h0}
+
+L’application tire au hasard des milliers de tableaux qui ont **exactement les mêmes totaux de lignes et de colonnes** que le tableau observé, mais dont les effectifs sont répartis comme si les deux variables étaient indépendantes. Pour chacun, elle recalcule la statistique choisie. L’histogramme montre donc ce que le hasard seul peut produire.
+
+La proportion de tableaux simulés dont la statistique est au moins aussi extrême que la valeur observée est une **valeur-p de permutation**. Pour les indices qui peuvent être négatifs ($\phi$, Q de Yule, gamma, tau-b), « au moins aussi extrême » signifie « au moins aussi éloigné de 0, dans un sens ou dans l’autre » : le test est bilatéral. C’est le même principe que la valeur-p Monte Carlo du chapitre @sec-inference.
+
+Pour le $\chi^2$ et le $G^2$, l’application superpose la courbe de la loi du $\chi^2$ théorique. Avec @tbl-mentorat, 10 000 tableaux simulés donnent un $\chi^2$ moyen de 1,00, égal aux degrés de liberté, et l’histogramme épouse la courbe. Aucun n’approche la valeur observée de 27,27 : le plus grand vaut environ 14. Avec l’exemple « Petits effectifs attendus », l’histogramme s’écarte visiblement de la courbe : c’est l’image même d’une approximation asymptotique peu fiable (@fig-c7-h0).
+
+![Simulation du khi-deux sous l’indépendance pour l’exemple « Petits effectifs attendus » : l’histogramme est irrégulier et s’écarte de la courbe théorique.](images/c7-h0-petit.png){#fig-c7-h0 width="85%"}
+
+
+## Le rééchantillonnage (bootstrap) {#sec-simulation-bootstrap}
+
+Le bootstrap tire $n$ observations **avec remise** dans le tableau observé, recalcule la statistique, et recommence des milliers de fois. Les marges varient d’un rééchantillon à l’autre et la relation observée est conservée en moyenne. L’écart type des valeurs simulées est l’**erreur type bootstrap** ; les 2,5^e^ et 97,5^e^ centiles forment l’**intervalle percentile à 95 %**.
+
+Pour @tbl-mentorat, 10 000 rééchantillons du V de Cramér (graine 2026) donnent une moyenne de 0,369, une erreur type de 0,066 et un intervalle percentile de 0,239 à 0,495. L’association est donc nette, mais son intensité exacte reste imprécise : un V de 0,25 serait aussi compatible avec ces données qu’un V de 0,49 (@fig-c7-boot).
+
+![Bootstrap du V de Cramér pour le tableau du mentorat (graine 2026).](images/c7-boot.png){#fig-c7-boot width="100%"}
+
+
+Deux mises en garde :
+
+- Le **$\chi^2$ rééchantillonné** a une moyenne qui dépasse le $\chi^2$ observé d’environ le nombre de degrés de liberté : chaque rééchantillon ajoute sa propre fluctuation. Le $\chi^2$ dépend aussi de $n$ ; pour décrire l’intensité, rééchantillonnez plutôt le V de Cramér.
+- Les indices qui ne peuvent pas être négatifs (V, lambda, information mutuelle) ont, quand l’association est faible, une distribution tassée contre 0 et une moyenne qui surestime l’association réelle. L’intervalle percentile doit alors être lu avec prudence.
+
+## Choisir une statistique compatible {#sec-statistique-compatible}
+
+La liste **Statistique** s’adapte au tableau : $\chi^2$, $G^2$, V de Cramér, lambda symétrique et information mutuelle sont toujours offerts ; $\phi$ (avec son signe) et le Q de Yule s’ajoutent pour un $2\times2$ ; gamma et le tau-b de Kendall, lorsque les deux variables sont déclarées ordinales. Si une statistique disparaît après une modification, c’est qu’elle ne serait plus interprétable pour le tableau courant.
+
+::: {.callout-note}
+## Dans l’application
+
+Dans l’onglet **Simulation**, choisissez le type de simulation, la statistique et le nombre de tableaux simulés (de 1 000 à 50 000), puis cliquez sur **Lancer la simulation**. La **graine aléatoire** de la barre latérale rend le résultat reproductible ; le bouton **Nouvelle graine** en tire une autre. Sous l’histogramme, un texte de lecture donne la moyenne, l’écart type et, selon le cas, la valeur-p de permutation ou l’intervalle percentile. Modifier le tableau, la statistique ou le type de simulation efface l’ancien résultat : il faut relancer la simulation.
+:::
+
+## Une mini-expérience {#sec-mini-experience}
+
+Avec @tbl-mentorat, lancez un bootstrap du V de Cramér et notez l’intervalle. Divisez ensuite chaque effectif par 4 environ (14, 6, 9, 21) : les proportions restent semblables, mais l’échantillon ne compte plus que 50 personnes. Relancez. L’intervalle s’élargit nettement (environ 0,14 à 0,64 avec la graine 2026), parce que chaque personne représente une fraction plus grande du tableau. Lancez enfin une simulation sous l’indépendance du $\chi^2$ sur ce petit tableau : la valeur-p de permutation reste petite (environ 0,009), mais elle est sans commune mesure avec celle du tableau de 200 personnes, où aucun tableau simulé n’atteint la valeur observée.
+
+::: {.callout-tip}
+## À retenir
+
+La simulation sous l’indépendance répond à « le hasard seul pourrait-il produire ce résultat? » ; le bootstrap répond à « avec quelle précision connaît-on cet indice? ». Aucune des deux ne remplace la lecture du tableau, des profils et des résidus.
+:::

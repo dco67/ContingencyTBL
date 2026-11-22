@@ -1,0 +1,73 @@
+# Inférence : $\chi^2$, $G^2$ et Monte Carlo {#sec-inference}
+
+## La question testée {#sec-hypotheses-chi2}
+
+Le test du $\chi^2$ de Pearson évalue l’écart global entre les fréquences observées et celles que l’indépendance ferait attendre. Cette logique — comparer les données à un modèle d’indépendance — est au cœur de l’analyse des données catégorielles [@agresti2019]. Les hypothèses sont :
+
+$$H_0 : \text{les variables sont indépendantes},$$
+$$H_1 : \text{les variables sont associées}. $$
+
+La statistique est
+
+$$\chi^2=\sum_i\sum_j\frac{(O_{ij}-E_{ij})^2}{E_{ij}},$$ {#eq-chi2}
+
+où chaque cellule apporte une contribution positive. Des écarts grands, relativement à la fréquence attendue, font augmenter $\chi^2$. Les degrés de liberté sont $(R-1)(C-1)$; ils valent donc 1 dans un tableau $2\times2$.
+
+Pour @tbl-mentorat, les quatre contributions sont environ 9,00, 7,36, 6,00 et 4,91, ce qui donne $\chi^2(1)=27{,}27$, $p<0{,}001$. Si mentorat et insertion étaient réellement indépendants dans la population, un écart global au moins aussi grand serait très peu plausible sous le modèle du test.
+
+Cette conclusion ne dit ni que l’effet est grand ni que le mentorat est causal. Elle indique seulement que les données sont difficilement compatibles avec l’indépendance. Les chapitres @sec-frequences-residus et @sec-mesures-association répondent aux deux questions complémentaires : *où* se trouvent les écarts et *quelle est leur ampleur*?
+
+## Le rapport de vraisemblance $G^2$ {#sec-g2}
+
+L’application présente aussi $G^2$, une statistique basée sur les rapports entre observés et attendus :
+
+$$G^2=2\sum_i\sum_j O_{ij}\log\left(\frac{O_{ij}}{E_{ij}}\right).$$ {#eq-g2}
+
+Une cellule observée à zéro apporte par convention une contribution nulle. Dans les tableaux de taille usuelle, $G^2$ et $\chi^2$ conduisent souvent à la même décision : pour @tbl-mentorat, $G^2(1)=27{,}76$ contre $\chi^2(1)=27{,}27$. Il est généralement préférable d’en choisir une comme statistique principale — le $\chi^2$ de Pearson est le plus courant — et de ne pas multiplier les tests pour chercher une conclusion plus favorable.
+
+## Quand l’approximation est-elle crédible? {#sec-conditions-chi2}
+
+La valeur-p usuelle compare la statistique observée à une loi théorique du $\chi^2$. Cette approximation devient incertaine lorsque les effectifs attendus sont très faibles. Comme diagnostic pratique, on se montre prudent lorsqu’au moins une fréquence attendue est inférieure à 1 ou lorsque plus de 20 % des cellules attendues sont inférieures à 5. Ces règles ne remplacent pas le jugement : un tableau très déséquilibré mérite une attention même si elles sont juste respectées.
+
+Dans un tableau peu fourni, deux solutions évitent l’approximation.
+
+- Le **test exact de Fisher** calcule directement la probabilité de tous les tableaux qui ont les mêmes marges. Pour un tableau $2\times2$, il est présenté au chapitre @sec-tableaux-2x2 ; pour un tableau plus grand, l’application applique sa généralisation, le test de **Fisher-Freeman-Halton**, sous l’onglet **Analyse > Test exact de Fisher**.
+- La **valeur-p Monte Carlo** estime, à partir de 9 999 tableaux tirés au hasard sous l’indépendance avec les mêmes marges, la proportion de khi-deux au moins aussi grands que celui observé. L’application la calcule et l’affiche d’elle-même lorsque les conditions ne sont pas respectées. Elle dépend de la **graine aléatoire** choisie dans la barre latérale : une autre graine donne une valeur légèrement différente, et une même graine redonne exactement la même valeur. Avec l’exemple « Petits effectifs attendus », tous les effectifs attendus sont inférieurs à 5 : l’application le signale et donne une valeur-p Monte Carlo de 0,007 (@fig-c4-mc).
+
+![Avertissement sur les conditions et valeur-p Monte Carlo pour un tableau à petits effectifs attendus.](images/c4-mc.png){#fig-c4-mc width="100%"}
+
+
+## Deux variables ordinales : le test de tendance {#sec-tendance}
+
+Le $\chi^2$ ignore l’ordre des catégories : permuter deux lignes ne le change pas. Quand les deux variables sont ordinales et que la relation attendue est monotone, le **test de tendance linéaire** est plus puissant. On attribue les scores 1, 2, 3... aux catégories, on calcule la corrélation de Pearson $r$ entre ces scores, puis
+
+$$M^2=(n-1)\,r^2,$$ {#eq-m2}
+
+qui suit approximativement une loi du $\chi^2$ à **un seul** degré de liberté sous l’indépendance [@agresti2019]. Toute l’information est concentrée sur une tendance au lieu d’être répartie sur $(R-1)(C-1)$ degrés de liberté. Pour le tableau ordinal du chapitre @sec-mesures-association, $\chi^2(4)=26{,}68$, alors que $M^2(1)=25{,}25$ : presque tout l’écart à l’indépendance tient dans la tendance. L’application affiche $M^2$ sous **Théorie > Mesures d’association** lorsque les deux variables sont déclarées ordinales.
+
+## Lire une sortie sans surinterpréter {#sec-interpreter-p}
+
+Une valeur-p inférieure au seuil retenu fournit des éléments contre l’indépendance. Une valeur-p supérieure au seuil ne prouve pas l’indépendance : elle indique seulement que les données disponibles ne permettent pas de l’écarter clairement. La puissance, la taille de l’échantillon et la distribution des marges comptent.
+
+::: {.callout-note}
+## Dans l’application
+
+L’onglet **Analyse > Test du khi-deux** (@fig-c4-khi2) présente, dans l’ordre : les hypothèses ; un encadré coloré sur les conditions (vert si elles sont respectées, orange ou rouge sinon, avec la valeur-p Monte Carlo) ; le calcul du $\chi^2$ avec ses degrés de liberté ; le tableau des contributions de chaque case ; le $G^2$ ; pour un $2\times2$, la correction de Yates ; enfin une conclusion qui rappelle la valeur du V de Cramér. L’onglet **Théorie > Le khi-deux** (@fig-c4-loi) montre la loi du $\chi^2$ correspondante, avec la valeur observée et la valeur-p en rouge.
+:::
+
+![Le début de l’onglet Analyse > Test du khi-deux pour le tableau du mentorat.](images/c4-khi2.png){#fig-c4-khi2 width="100%"}
+
+
+![La loi du khi-deux à 1 degré de liberté (Théorie > Le khi-deux) : la valeur observée, 27,27, est très loin de la valeur critique de 3,84.](images/c4-loi.png){#fig-c4-loi width="85%"}
+
+
+Vérifiez d’abord l’encadré sur les effectifs attendus. Retenez ensuite la valeur-p appropriée — usuelle, exacte ou Monte Carlo — puis retournez aux pourcentages et aux résidus. Une analyse s’arrête rarement au test global.
+
+::: {.callout-tip}
+## Formulation de rapport
+
+« La participation au mentorat et l’insertion professionnelle étaient associées, $\chi^2(1)=27{,}27$, $p<0{,}001$. L’insertion était plus fréquente parmi les personnes mentorées (67,5 %) que parmi les personnes non mentorées (30,0 %). »
+
+Ajoutez ensuite une mesure de force d’association, puis une réserve sur le caractère observationnel du devis lorsque c’est le cas.
+:::
+

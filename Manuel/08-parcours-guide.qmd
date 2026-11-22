@@ -1,0 +1,87 @@
+# Parcours guidé : d’un tableau à une conclusion {#sec-parcours-guide}
+
+Ce chapitre propose un parcours complet. Travaillez idéalement avec l’application ouverte dans un autre onglet. L’objectif est moins de reproduire un calcul que d’adopter un ordre de lecture qui reste valable pour la plupart des tableaux.
+
+## Situation et tableau observé {#sec-situation-guidee}
+
+Une organisation communautaire offre trois intensités de suivi après une formation : faible, moyenne ou élevée. À la fin du programme, les personnes évaluent leur satisfaction comme faible, moyenne ou élevée. Les deux variables sont ordinales, à condition que l’ordre des catégories ait été défini avant l’analyse.
+
+| Intensité du suivi | Satisfaction faible | Satisfaction moyenne | Satisfaction élevée | Total |
+|---|---:|---:|---:|---:|
+| Faible | 31 | 29 | 10 | 70 |
+| Moyenne | 18 | 34 | 28 | 80 |
+| Élevée | 10 | 25 | 35 | 70 |
+| **Total** | **59** | **88** | **73** | **220** |
+
+: Tableau à reproduire dans l’application {#tbl-parcours-ordinal}
+
+Avant d’ouvrir une sortie, formulez une attente : si un suivi plus intense est associé à une satisfaction plus élevée, dans quelles cellules prévoyez-vous des excès par rapport à l’indépendance? On s’attend notamment à un excès dans les coins « faible/faible » et « élevée/élevée », et à des déficits dans les coins opposés.
+
+## Étape 1 — Configurer sans perdre le sens du tableau {#sec-configurer-guide}
+
+1. Dans la barre latérale, choisissez **Saisie libre**, puis trois lignes et trois colonnes.
+2. Nommez la variable A *Intensité du suivi* et inscrivez `Faible; Moyenne; Élevée` dans **Catégories de A**, dans cet ordre.
+3. Nommez la variable B *Satisfaction* et inscrivez les mêmes catégories dans **Catégories de B**.
+4. Cochez **Ordinale** pour les deux variables.
+5. Saisissez les neuf effectifs du tableau @tbl-parcours-ordinal et vérifiez, dans l’onglet **Tableaux**, le total général de 220.
+
+L’ordre est essentiel ici. Si vous placez « élevée » avant « faible », le $\chi^2$ et V de Cramér ne changent pas, mais le signe et le sens des indices ordinaux peuvent devenir trompeurs.
+
+## Étape 2 — Décrire les profils avant de tester {#sec-decrire-guide}
+
+Consultez les **pourcentages de rangée**. Dans le suivi faible, 31/70 = 44,3 % des personnes déclarent une faible satisfaction, alors que seulement 10/70 = 14,3 % déclarent une satisfaction élevée. Dans le suivi élevé, le profil s’inverse partiellement : 35/70 = 50,0 % indiquent une satisfaction élevée et 10/70 = 14,3 % une satisfaction faible.
+
+Cette description est déjà informative. Elle doit apparaître dans votre conclusion même si le test global est très net : elle montre la direction concrète de la relation, chose qu’une valeur-p ne peut pas faire.
+
+## Étape 3 — Examiner attentes et résidus {#sec-residus-guide}
+
+Dans l’onglet **Tableaux**, examinez les **effectifs attendus**. Dans la cellule suivi faible / satisfaction faible, l’attendu sous indépendance vaut
+
+$$E=\frac{70\times59}{220}=18{,}77.$$
+
+Or on observe 31 personnes : c’est un excès notable. Dans le coin opposé, suivi faible / satisfaction élevée, l’attendu vaut $70\times73/220=23{,}23$, alors que l’on n’observe que 10 personnes : c’est un déficit. Les résidus ajustés permettent de repérer systématiquement ces contrastes : ils valent 4,00 dans le coin « faible/faible », 3,62 dans le coin « élevée/élevée », et $-4{,}07$ et $-2{,}87$ dans les coins opposés. La mosaïque de l’onglet **Graphiques** montre ce motif d’un coup d’œil : deux coins rouges, deux coins bleus (@fig-c8-mosaique).
+
+![Mosaïque de l’intensité du suivi et de la satisfaction.](images/c8-mosaique.png){#fig-c8-mosaique width="85%"}
+
+
+Ne commentez pas chaque cellule comme si elle constituait une étude indépendante. Résumez plutôt le motif : *les extrêmes concordants sont plus fréquents que prévu, et les extrêmes discordants moins fréquents que prévu*.
+
+## Étape 4 — Choisir et lire l’inférence {#sec-inference-guide}
+
+Vérifiez les fréquences attendues et le diagnostic présenté par l’application. Avec ce tableau de 220 personnes réparties dans neuf cellules, l’approximation du $\chi^2$ devrait être bien soutenue; dans un tableau clairsemé, vous auriez plutôt retenu une valeur-p Monte Carlo.
+
+Rapportez la statistique globale, ses degrés de liberté et la valeur-p fournie par l’application (**Analyse > Test du khi-deux**) : $\chi^2(4)=26{,}68$, $p<0{,}001$. Puis seulement, examinez V de Cramér pour une description générale de la force de l’association : $V=0{,}246$, une association moyenne pour un tableau $3\times3$. Puisque les deux variables sont ordinales, complétez avec gamma, tau ou Somers (**Théorie > Mesures d’association**) afin de décrire la direction de la tendance : $\gamma=0{,}448$, $\tau_b=0{,}305$. Le test de tendance donne $M^2(1)=25{,}25$, $p<0{,}001$ : presque tout l’écart à l’indépendance tient dans une tendance monotone (@fig-c8-ordinal).
+
+![Indices ordinaux et test de tendance pour le tableau du parcours guidé.](images/c8-ordinal.png){#fig-c8-ordinal width="100%"}
+
+ Enfin, le facteur de Bayes (enquête, effectif total fixé) vaut environ 6 400, une preuve extrême en faveur d’une association.
+
+## Étape 5 — Rédiger une conclusion complète {#sec-rediger-guide}
+
+Une conclusion de rapport répond dans cet ordre :
+
+1. **Relation examinée.** « Nous avons examiné la relation entre l’intensité du suivi et la satisfaction à la fin du programme. »
+2. **Résultat global.** Indiquez le test, les degrés de liberté et la valeur-p affichés par l’application.
+3. **Forme de l’association.** « La satisfaction élevée est plus fréquente dans le suivi élevé (50,0 %) que dans le suivi faible (14,3 %), tandis que la faible satisfaction suit le motif inverse. »
+4. **Amplitude et direction.** Ajoutez V de Cramér et l’indice ordinal choisi, avec son signe.
+5. **Portée.** « Cette association ne permet pas, à elle seule, d’attribuer les différences de satisfaction à l’intensité du suivi. »
+
+Voici un gabarit à adapter, sans inventer de nombre :
+
+> L’intensité du suivi et la satisfaction étaient associées, $\chi^2(df)=\ldots$, $p=\ldots$, V de Cramér = $\ldots$. Les profils de rangée indiquent une concentration plus forte de satisfaction élevée dans le suivi élevé et de satisfaction faible dans le suivi faible. L’indice ordinal $\ldots$ était positif, ce qui est cohérent avec cette tendance. Cette association demeure descriptive compte tenu du devis.
+
+## À éviter {#sec-eviter-guide}
+
+::: {.callout-warning}
+## Pièges fréquents
+
+- Conclure que les variables sont indépendantes parce que $p>0{,}05$; les données peuvent simplement être peu informatives (le facteur de Bayes du chapitre @sec-bayes aide à le voir).
+- Rapporter une grande liste de résidus sans expliquer le motif général.
+- Utiliser gamma parce qu’il est disponible alors que l’ordre des catégories est arbitraire.
+- Employer le mot « effet » ou « cause » alors que le tableau provient d’une enquête observationnelle.
+:::
+
+## Pour aller plus loin {#sec-exercice-guide}
+
+Reprenez ce même tableau en déclarant par erreur la satisfaction comme nominale. Quels résultats restent identiques? Les fréquences, pourcentages, attentes, résidus, $\chi^2$ et V de Cramér. Qu’est-ce qui disparaît? Gamma, les tau, Somers et le test de tendance $M^2$, qui exigent deux variables ordonnées. Qu’est-ce qui apparaît? Le test de Kruskal-Wallis, qui compare maintenant les rangs moyens de l’intensité du suivi entre les trois catégories de satisfaction, traitées comme de simples groupes. Cette comparaison permet de voir précisément ce que l’information ordinale ajoute à l’analyse.
+

@@ -1,0 +1,118 @@
+# Glossaire {#sec-glossaire}
+
+## Association
+
+Relation statistique entre deux variables : la distribution de l’une change selon les catégories de l’autre. Elle ne suffit pas à établir une relation causale.
+
+## Cote (*odds*)
+
+Rapport entre la probabilité d’un événement et celle de son absence. Si 54 personnes obtiennent une insertion et 26 non, la cote d’insertion est $54/26$, et non $54/80$.
+
+## Degrés de liberté
+
+Nombre de composantes libres dans le test du $\chi^2$. Dans un tableau de $R$ rangées et $C$ colonnes, ils valent $(R-1)(C-1)$.
+
+## Facteur de Bayes
+
+Rapport entre la probabilité des données sous l’hypothèse d’association et sous l’hypothèse d’indépendance. Contrairement à la valeur-p, il peut apporter des éléments en faveur de l’indépendance. Sa valeur dépend du plan d’échantillonnage.
+
+## Fréquence attendue
+
+Fréquence qui serait prévue dans une cellule si les variables étaient indépendantes, compte tenu des totaux marginaux. Elle sert de référence à l’analyse, non de prédiction individuelle.
+
+## Fréquence observée
+
+Nombre réellement compté dans une cellule du tableau.
+
+## Gamma de Goodman–Kruskal
+
+Indice d’association ordinale fondé sur la différence entre paires concordantes et discordantes. Il varie de $-1$ à $+1$ et ignore les égalités.
+
+## Information mutuelle
+
+Quantité d’information (en bits) qu’une variable apporte sur l’autre ; elle vaut 0 sous l’indépendance. Rapportée à l’entropie de la variable prédite, elle donne le coefficient d’incertitude $U$ de Theil.
+
+## Indépendance statistique
+
+Situation où connaître la catégorie d’une variable ne modifie pas la distribution de l’autre. C’est l’hypothèse nulle habituelle du test du $\chi^2$.
+
+## Kruskal-Wallis (test de)
+
+Test qui compare les rangs moyens de plusieurs groupes. Dans un tableau croisant une variable nominale et une variable ordinale, il situe chaque groupe nominal sur l’échelle ordinale. Sa taille d’effet est $\varepsilon^2=H/(n-1)$.
+
+## Lambda de Goodman–Kruskal
+
+Indice asymétrique de réduction proportionnelle de l’erreur : proportion des erreurs de prédiction de la catégorie la plus fréquente évitées quand on connaît l’autre variable. Il peut valoir 0 alors que les variables sont liées.
+
+## Monte Carlo
+
+Procédure qui approxime une distribution de référence par un grand nombre de tableaux simulés ou permutés. Dans ce manuel, une valeur-p Monte Carlo sert lorsque l’approximation du $\chi^2$ est fragile.
+
+## Nominale
+
+Variable qualitative dont les catégories n’ont pas d’ordre intrinsèque : région, programme ou couleur, par exemple.
+
+## Ordinale
+
+Variable qualitative dont les catégories sont naturellement ordonnées : faible, moyen, élevé; jamais, parfois, souvent.
+
+## Pourcentage de colonne
+
+Proportion calculée à l’intérieur d’une colonne. Il répond à une question dont le dénominateur est le total de cette colonne.
+
+## Pourcentage de rangée
+
+Proportion calculée à l’intérieur d’une rangée. Il répond à une question dont le dénominateur est le total de cette rangée.
+
+## Rapport de cotes (OR)
+
+Rapport entre deux cotes. Dans un tableau $2\times2$, il compare les cotes d’un événement entre les deux rangées. Il ne doit pas être lu comme un risque relatif.
+
+## Rapport de vraisemblance ($G^2$)
+
+Statistique globale d’écart entre les fréquences observées et attendues, alternative au $\chi^2$ de Pearson.
+
+## Résidu ajusté standardisé
+
+Écart entre fréquence observée et attendue mis à l’échelle en tenant compte des totaux marginaux. Son signe indique un excès ou un déficit; sa valeur absolue aide à localiser les cellules qui contribuent au contraste.
+
+## Résidu de Pearson
+
+Écart observé-attendu divisé par la racine carrée de l’attendu. La somme de ses carrés donne la statistique $\chi^2$ de Pearson.
+
+## Risque relatif (RR)
+
+Rapport entre deux probabilités conditionnelles du même événement. Il est particulièrement naturel lorsque les risques peuvent être estimés dans deux groupes comparés.
+
+## Simulation par ré-échantillonnage (bootstrap)
+
+Procédure qui tire, avec remise, de nombreux échantillons de même taille dans le tableau observé afin d’estimer la variabilité d’une statistique (erreur type, intervalle percentile). Elle ne sert pas à tester l’indépendance.
+
+## Simulation sous l’indépendance
+
+Procédure qui tire au hasard de nombreux tableaux ayant les mêmes marges que le tableau observé, mais où les variables sont indépendantes. La proportion de statistiques au moins aussi extrêmes que la valeur observée est une valeur-p de permutation.
+
+## Tableau de contingence
+
+Tableau qui présente conjointement les catégories de deux variables qualitatives. Les cellules contiennent des fréquences conjointes.
+
+## Test de tendance linéaire ($M^2$)
+
+Test d’association entre deux variables ordinales, fondé sur la corrélation entre les scores des catégories : $M^2=(n-1)r^2$, à un degré de liberté. Plus puissant que le $\chi^2$ lorsque la relation est monotone.
+
+## Test exact de Fisher
+
+Test qui calcule directement, à marges fixées, la probabilité de tous les tableaux aussi probables ou moins probables que le tableau observé. Il ne repose sur aucune approximation et convient aux petits effectifs. Sa généralisation aux tableaux plus grands est le test de Fisher-Freeman-Halton.
+
+## Totaux marginaux
+
+Totaux des rangées et des colonnes d’un tableau de contingence.
+
+## V de Cramér
+
+Mesure de force d’association fondée sur le $\chi^2$, bornée entre 0 et 1. Elle est utile pour des variables nominales et des tableaux de dimension quelconque.
+
+## Valeur-p
+
+Sous l’hypothèse nulle et les conditions du test, probabilité d’observer une statistique au moins aussi extrême que celle obtenue. Elle ne mesure ni l’importance pratique d’une association ni la probabilité que l’hypothèse nulle soit vraie.
+

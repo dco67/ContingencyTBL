@@ -1,0 +1,76 @@
+# Fréquences, pourcentages et résidus {#sec-frequences-residus}
+
+## Trois pourcentages, trois questions {#sec-trois-pourcentages}
+
+Un même tableau peut être exprimé en fréquences observées, en pourcentages de rangée, en pourcentages de colonne ou en pourcentages du total. Aucun de ces choix n’est « le meilleur » en soi : chacun répond à une question différente.
+
+| Participation au mentorat | Insertion : oui | Insertion : non | Total |
+|---|---:|---:|---:|
+| Oui | 67,5 % | 32,5 % | 100 % |
+| Non | 30,0 % | 70,0 % | 100 % |
+
+: Pourcentages de rangée pour le tableau @tbl-mentorat {#tbl-pct-rangee}
+
+Les **pourcentages de rangée** comparent ici la situation d’insertion *à l’intérieur de chaque groupe de participation*. Ils sont naturels lorsque les rangées représentent un groupe ou une exposition et que l’on veut décrire son profil. Ils révèlent immédiatement le contraste : 67,5 % contre 30,0 % d’insertion.
+
+Les **pourcentages de colonne** répondraient à une autre question : parmi les personnes insérées, quelle proportion a participé au mentorat? Ici, ce serait $54/90 = 60{,}0\%$. Les **pourcentages du total** décrivent plutôt le poids de chaque cellule dans tout l’échantillon : 54/200 = 27,0 % des personnes sont à la fois mentorées et insérées.
+
+::: {.callout-note}
+## Choisir un dénominateur
+
+Avant de lire un pourcentage, formulez sa phrase complète. « 67,5 % de *qui* ont *quoi*? » Dans @tbl-pct-rangee : 67,5 % des personnes mentorées ont obtenu une insertion. Le dénominateur est 80, non 200.
+:::
+
+## Les fréquences attendues sous indépendance {#sec-attendues}
+
+Sous l’indépendance, l’effectif attendu de la cellule $(i,j)$ est :
+
+$$E_{ij}=\frac{n_{i+}n_{+j}}{n},$$ {#eq-attendue}
+
+où $n_{i+}$ est le total de la rangée, $n_{+j}$ le total de la colonne et $n$ le total général. Pour la cellule « mentorat oui / insertion oui », l’attendu est
+
+$$E_{11}=\frac{80\times 90}{200}=36.$$
+
+Si mentorat et insertion étaient indépendants, on s’attendrait donc à environ 36 personnes dans cette cellule, non aux 54 observées. Le tableau complet des attentes est le suivant.
+
+| Participation au mentorat | Insertion : oui | Insertion : non |
+|---|---:|---:|
+| Oui | 36 | 44 |
+| Non | 54 | 66 |
+
+: Fréquences attendues sous indépendance {#tbl-attendues}
+
+Les attentes ne sont ni des prévisions individuelles ni des valeurs désirables. Elles sont une référence mathématique qui conserve les totaux marginaux du tableau observé.
+
+## Des écarts locaux aux résidus {#sec-residus}
+
+La différence brute $O_{ij}-E_{ij}$ montre le sens de l’écart. Dans la cellule mentorat oui / insertion oui, elle vaut $54-36=18$ : on observe 18 personnes de plus que ce que prédirait l’indépendance. Mais une différence de 18 n’a pas la même importance dans une cellule attendue à 36 ou à 3 600. Les résidus standardisent cet écart.
+
+Le **résidu de Pearson** est
+
+$$r_{ij}=\frac{O_{ij}-E_{ij}}{\sqrt{E_{ij}}}. $$ {#eq-residu-pearson}
+
+Pour la première cellule, $r_{11}=18/\sqrt{36}=3{,}00$. Un résidu positif indique un excès par rapport à l’indépendance; un résidu négatif, un déficit. Dans notre exemple, les résidus de Pearson sont approximativement $3{,}00$, $-2{,}71$, $-2{,}45$ et $2{,}22$.
+
+Les **résidus ajustés standardisés** tiennent aussi compte des proportions marginales. Ils sont plus directement comparables à une valeur normale standardisée. Comme repère exploratoire, une valeur absolue voisine ou supérieure à 1,96 attire l’attention; ce n’est pas une permission de déclarer isolément chaque cellule « significative », surtout lorsqu’un grand nombre de cellules est examiné.
+
+## Dans l’application {#sec-app-residus}
+
+L’onglet **Tableaux** présente côte à côte les effectifs observés et attendus, les pourcentages en ligne, en colonne et du total, les résidus bruts, les résidus de Pearson et les résidus ajustés. Les deux tableaux de résidus sont colorés : rouge pour un excès par rapport à l’indépendance, bleu pour un déficit. Les définitions et les formules suivent les tableaux (@fig-c3-tableaux).
+
+![L’onglet Tableaux pour le tableau du mentorat (partie supérieure).](images/c3-tableaux.png){#fig-c3-tableaux width="100%"}
+
+
+Consultez dans cet ordre les **pourcentages en ligne**, les **effectifs attendus**, puis les **résidus ajustés**. Pour le tableau @tbl-mentorat, les quatre résidus ajustés valent $\pm 5{,}22$ : un excès dans la cellule mentorat oui / insertion oui et un déficit dans la cellule mentorat non / insertion oui. Dans un tableau $2\times2$, les quatre résidus ajustés ont toujours la même valeur absolue : les quatre cellules racontent le même contraste, à ne pas interpréter comme quatre résultats indépendants.
+
+L’onglet **Graphiques** montre la même information en images. Les barres empilées à 100 % comparent les profils, avec en pointillé le profil de l’ensemble ; la mosaïque donne à chaque rectangle une surface proportionnelle à l’effectif et une couleur qui suit le résidu de Pearson. Le bouton **Variable explicative** choisit la variable placée en abscisse (@fig-c3-profils).
+
+![Barres empilées à 100 % : le profil d’insertion de chaque groupe de mentorat, avec le profil d’ensemble en pointillé.](images/c3-profils.png){#fig-c3-profils width="85%"}
+
+
+::: {.callout-tip}
+## À retenir
+
+Les pourcentages expliquent la forme de l’association. Les attentes définissent la comparaison avec l’indépendance. Les résidus localisent les cellules qui contribuent le plus à l’écart global.
+:::
+

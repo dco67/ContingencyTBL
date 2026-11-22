@@ -1,0 +1,57 @@
+# Préparer les données et construire le tableau {#sec-preparer}
+
+## Une cellule doit compter la même chose partout {#sec-unite-analyse}
+
+Chaque cellule doit contenir le nombre d’unités qui satisfont simultanément à une modalité de rangée et une modalité de colonne. L’unité peut être une personne, une école, un dossier ou une observation; elle doit toutefois être la même dans toutes les cellules. Dans le tableau @tbl-mentorat, une unité est une personne interrogée une seule fois.
+
+Les catégories d’une même variable doivent être **mutuellement exclusives** et, pour le tableau courant, **collectivement exhaustives**. Une personne ne peut pas être à la fois dans les rangées « mentorat : oui » et « mentorat : non ». Si des réponses manquantes existent, ne les faites pas disparaître silencieusement : décidez et documentez si elles sont exclues, codées comme catégorie distincte ou traitées avant l’analyse.
+
+## Fréquences, et non pourcentages {#sec-frequences-entieres}
+
+Dans l’application, on saisit des **fréquences entières observées**, jamais des pourcentages. Les pourcentages de rangée, de colonne et du total sont calculés à partir de ces fréquences. Saisir 67,5 au lieu de 54 ne représente donc pas 67,5 % : cela transforme le tableau en pseudo-effectifs et invalide son interprétation.
+
+Une cellule à zéro est permise lorsqu’elle correspond réellement à l’absence d’observation. Elle demande cependant une attention particulière : elle peut rendre certaines mesures instables et fragiliser l’approximation du $\chi^2$. Une rangée ou une colonne entièrement nulle, elle, ne représente aucune catégorie observée et doit être retirée ou regroupée avant l’analyse ; l’application refuse d’ailleurs un tel tableau et l’indique sous la grille de saisie.
+
+## Du fichier de données au tableau {#sec-fichier-tableau}
+
+Dans un fichier individuel, chaque ligne représente généralement une personne et deux colonnes portent les variables à croiser. Par exemple :
+
+| ID | Mentorat | Insertion |
+|---:|---|---|
+| 1 | Oui | Oui |
+| 2 | Oui | Non |
+| 3 | Non | Oui |
+| … | … | … |
+
+Le tableau de contingence est la synthèse de ces lignes. L’application est particulièrement pratique lorsqu’on possède déjà les effectifs agrégés, comme dans un rapport ou un tableau publié. Dans les deux cas, vérifiez que les totaux de rangée, de colonne et le total général correspondent au nombre de personnes effectivement analysées.
+
+## Nominale ou ordinale? {#sec-nature-variables}
+
+Indiquez la nature de chaque variable avant l’analyse.
+
+- Une variable **nominale** comporte des catégories sans ordre intrinsèque : région, filière, modalité de traitement, oui/non.
+- Une variable **ordinale** possède un ordre substantiel : faible, moyen, élevé; jamais, parfois, souvent.
+
+Cette décision ne change ni les fréquences ni le test $\chi^2$. Elle détermine toutefois quelles mesures d’association sont sensées. Il serait incorrect de déclarer « rouge, bleu, vert » ordinal simplement parce que l’écran les affiche dans cet ordre. À l’inverse, « insatisfaction, neutralité, satisfaction » est généralement ordonné, si cet ordre correspond à la manière dont l’échelle a été conçue.
+
+## Construire le tableau du mentorat dans l’application {#sec-construire-app}
+
+1. Dans la barre latérale, choisissez **Saisie libre** dans la liste **Exemple**, puis 2 lignes et 2 colonnes.
+2. Nommez les variables et remplacez les libellés génériques (A1, A2, B1, B2) en inscrivant `Oui; Non` dans **Catégories de A** et dans **Catégories de B**.
+3. Saisissez, par ligne, 54 et 26, puis 36 et 84. Une case laissée vide vaut 0.
+4. Vérifiez, dans l’onglet **Tableaux**, que le total général affiché est 200.
+5. Laissez **Nominale** pour les deux variables. Les résultats apparaissent aussitôt dans tous les onglets.
+
+Le bouton **Télécharger (CSV)** enregistre le tableau saisi, avec les noms des catégories ; **Vider le tableau** efface tous les effectifs.
+
+Si une sortie vous surprend, revenez d’abord à cette étape : une inversion accidentelle de rangées, un total erroné ou la saisie de pourcentages explique plus souvent une incohérence qu’un problème statistique complexe.
+
+::: {.callout-tip}
+## Liste de contrôle avant d’analyser
+
+- Est-ce bien un compte, et non un pourcentage ou une moyenne?
+- Chaque unité peut-elle apparaître dans une seule cellule?
+- Les catégories ont-elles le même sens pour toutes les observations?
+- Les étiquettes permettent-elles à une autre personne de lire le tableau sans deviner?
+:::
+

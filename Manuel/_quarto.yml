@@ -1,0 +1,71 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Tableaux de contingence"
+  subtitle: "Décrire, tester et interpréter l’association entre deux variables qualitatives"
+  author: "Daniel Coulombe, Ph. D."
+  date: "2026"
+  language: fr
+  page-navigation: true
+  downloads:
+    - pdf
+    - epub
+  search: true
+  chapters:
+    - index.qmd
+    - 01-comprendre-tableaux.qmd
+    - 02-preparer-donnees.qmd
+    - 03-frequences-residus.qmd
+    - 04-inference-chi2.qmd
+    - 04b-facteur-bayes.qmd
+    - 05-tableaux-2x2.qmd
+    - 06-mesures-association.qmd
+    - 07-simulation.qmd
+    - 08-parcours-guide.qmd
+    - 09-glossaire.qmd
+    - references.qmd
+
+bibliography: references.bib
+citation-location: document
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-fold: true
+    embed-resources: false
+  pdf:
+    documentclass: scrreprt
+    toc: true
+    number-sections: true
+    papersize: letter
+    geometry:
+      - top=2.3cm
+      - bottom=2.3cm
+      - left=2.5cm
+      - right=2.5cm
+    include-in-header:
+      text: |
+        \usepackage{eso-pic}
+        \AtBeginDocument{\let\maketitle\relax}
+    include-before-body: cover.tex
+  epub:
+    toc: true
+    number-sections: true
+    cover-image: cover.png
+    fig-align: center
+    fig-width: 5
+    fig-height: 3.5
+
+
+execute:
+  echo: false
+  warning: false
+  message: false
+  freeze: auto
+  cache: false 
+

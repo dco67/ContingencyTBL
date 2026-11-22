@@ -1,0 +1,52 @@
+::: {.content-hidden when-format="epub"}
+::: {.content-visible when-format="html"}
+
+![](cover.png){fig-align="center" width="78%" fig-alt="Couverture du manuel Tableaux de contingence"}
+
+:::
+:::
+
+# Préface {.unnumbered}
+
+## À qui s’adresse ce manuel? {#sec-public}
+
+Ce manuel accompagne l’application [**Tableau de contingence**](https://shiny.dcstats.org/ContingencyTBL/){target="_blank"}. Il s’adresse aux personnes qui souhaitent analyser une relation entre deux variables qualitatives : par exemple, le type de programme suivi et la réussite à un examen, ou le niveau d’exposition à une intervention et la présence d’un comportement.
+
+L’objectif n’est pas seulement de produire une valeur-p. À la fin du parcours, vous devriez pouvoir construire un tableau adéquat, choisir une procédure compatible avec vos données, repérer les cellules qui portent l’association et rédiger une conclusion proportionnée à votre devis de recherche.
+
+L’application permet de construire un tableau, d’en produire les fréquences attendues et les résidus, de réaliser les tests usuels et d’examiner la force de l’association. Le manuel explique quoi regarder, dans quel ordre, et comment communiquer une conclusion qui respecte les données.
+
+::: {.callout-note}
+## Le rôle de chacun
+
+Utilisez **l’application** pour manipuler le tableau et obtenir les résultats. Utilisez **ce manuel** pour comprendre les conditions, les choix de méthode et l’interprétation. Les sorties ne remplacent jamais la lecture du tableau initial.
+:::
+
+## Parcours conseillé {#sec-parcours-conseille}
+
+Pour une première utilisation, suivez les chapitres dans l’ordre. Les personnes déjà familières avec les tableaux peuvent passer directement au chapitre sur l’inférence ou au parcours guidé.
+
+1. Comprendre ce qu’un tableau de contingence représente;
+2. Préparer et vérifier les fréquences;
+3. Lire les pourcentages, les attentes et les résidus;
+4. Choisir une procédure d’inférence appropriée, fréquentiste ou bayésienne;
+5. Interpréter la force et la forme de l’association;
+6. Simuler pour voir ce que le hasard produit et avec quelle précision on estime un indice.
+
+Un même exemple — la participation à un programme de mentorat et l’insertion professionnelle — revient dans les premiers chapitres. Il sert à relier les calculs à une question de recherche concrète. Les chapitres sur les variables ordinales proposent ensuite un second exemple, afin de ne pas donner l’impression que tous les tableaux sont nécessairement $2 \times 2$. L’application propose aussi plusieurs tableaux réels ou classiques, prêts à charger : le Titanic, la couleur des cheveux et des yeux, la dégustation de thé de Fisher.
+
+## Ce que répond une analyse de contingence {#sec-questions-contingence}
+
+Une analyse de contingence répond à trois questions distinctes :
+
+- Les deux variables semblent-elles associées dans l’échantillon?
+- Quelles cellules du tableau expliquent cette association?
+- L’association est-elle faible, modérée ou forte, compte tenu du type de variables?
+
+La réponse à la première question ne suffit jamais à elle seule. Une valeur-p renseigne sur la compatibilité des données avec l’indépendance; elle ne dit pas quelle catégorie est surreprésentée ni si l’association importe dans le contexte étudié.
+
+::: {.callout-tip}
+## Comment utiliser le manuel
+
+Lisez d’abord la situation et essayez d’anticiper ce que montreront les pourcentages. Ouvrez ensuite l’application dans un autre onglet, reproduisez le tableau et comparez vos attentes aux sorties. Les encadrés **Dans l’application** indiquent les gestes essentiels; les encadrés **À retenir** indiquent ce qui mérite d’être rapporté.
+:::

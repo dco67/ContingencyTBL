@@ -1,0 +1,63 @@
+# Une autre lecture : le facteur de Bayes {#sec-bayes}
+
+## Ce que la valeur-p ne peut pas dire {#sec-limites-p}
+
+La valeur-p répond à une seule question : *si les variables étaient indépendantes, à quel point ces données seraient-elles surprenantes?* Elle ne peut pas apporter d’éléments **en faveur** de l’indépendance. Une valeur-p de 0,40 dit seulement que les données ne permettent pas d’écarter l’indépendance ; elle ne dit pas si elles la soutiennent ou si elles sont simplement trop peu nombreuses pour trancher.
+
+Le **facteur de Bayes** compare directement deux hypothèses : $H_1$, les variables sont associées, et $H_0$, elles sont indépendantes. Il mesure combien de fois les données observées sont plus probables sous l’une que sous l’autre :
+
+$$BF_{10}=\frac{P(\text{données}\mid H_1)}{P(\text{données}\mid H_0)},\qquad BF_{01}=\frac{1}{BF_{10}}.$$ {#eq-bf}
+
+$BF_{10}=3$ signifie que les données sont trois fois plus probables sous l’association que sous l’indépendance ; $BF_{10}=1/3$, qu’elles sont trois fois plus probables sous l’indépendance. Le facteur de Bayes peut donc, contrairement à la valeur-p, accumuler des éléments en faveur de $H_0$.
+
+## Lire un facteur de Bayes {#sec-echelle-bf}
+
+L’application utilise l’échelle de Jeffreys, adaptée par Lee et Wagenmakers [-@lee2013] :
+
+| $BF_{10}$ (ou $BF_{01}$) | Force de la preuve |
+|---|---|
+| 1 à 3 | anecdotique |
+| 3 à 10 | modérée |
+| 10 à 30 | forte |
+| 30 à 100 | très forte |
+| plus de 100 | extrême |
+
+: Échelle d’interprétation du facteur de Bayes {#tbl-echelle-bf}
+
+Comme pour les repères de Cohen, ces seuils sont des conventions de lecture, non des frontières naturelles. Un facteur de 2,8 et un facteur de 3,2 disent à peu près la même chose.
+
+## Le plan d’échantillonnage compte {#sec-plan-bf}
+
+Le calcul dépend de la façon dont les données ont été recueillies, parce que ce qui est fixé d’avance n’apporte aucune information sur l’association. L’application propose quatre plans :
+
+- **Effectif total fixé (multinomial conjoint)** : on interroge $n$ personnes et on classe chacune selon les deux variables. C’est le plan d’une enquête.
+- **Totaux des lignes fixés** : on a choisi d’avance le nombre de personnes de chaque catégorie de A, comme dans une expérience où l’on assigne 80 personnes au mentorat et 120 au groupe témoin.
+- **Totaux des colonnes fixés** : on a choisi d’avance le nombre de personnes de chaque catégorie de B, comme dans une étude cas-témoins.
+- **Aucun total fixé (Poisson)** : on compte les observations survenues pendant une période donnée.
+
+Les calculs reposent sur les lois a priori de Dirichlet proposées par Gunel et Dickey [-@gunel1974], avec un paramètre de concentration de 1, telles qu’implantées dans le package BayesFactor [@morey2024].
+
+## Deux exemples {#sec-exemples-bf}
+
+Pour @tbl-mentorat, considéré comme une enquête, $BF_{10}\approx 2{,}4\times10^5$ : les données sont environ 240 000 fois plus probables sous l’association que sous l’indépendance, une preuve extrême. Avec les autres plans, le facteur varie de $1{,}6\times10^5$ à $3{,}1\times10^5$ ; la conclusion ne change pas.
+
+La dégustation de thé de Fisher (chapitre @sec-tableaux-2x2) donne une image très différente. Avec les totaux des lignes fixés, $BF_{10}=1{,}58$ : les huit tasses apportent une preuve anecdotique, dans un sens comme dans l’autre. Ce résultat est plus informatif que la valeur-p exacte de 0,486, qui dit seulement que l’indépendance ne peut pas être écartée. Le facteur de Bayes ajoute que les données ne soutiennent pas davantage l’indépendance : elles sont simplement trop peu nombreuses. Dans cette expérience, les deux marges étaient fixées d’avance (quatre tasses de chaque sorte, et la dame savait qu’elle devait en désigner quatre) ; ce plan hypergéométrique n’est pas proposé par l’application, et le plan à lignes fixées en est l’approximation la plus proche.
+
+## Valeur-p et facteur de Bayes {#sec-p-et-bf}
+
+Les deux outils répondent à des questions différentes et peuvent diverger. Avec de très grands échantillons, une association minime peut donner une valeur-p minuscule, alors que le facteur de Bayes reste plus mesuré. Avec de petits échantillons, une valeur-p non significative peut correspondre à un facteur de Bayes proche de 1, qui signale des données peu informatives plutôt qu’une indépendance établie.
+
+::: {.callout-note}
+## Dans l’application
+
+Dans l’onglet **Analyse > Facteur de Bayes**, choisissez le **plan d’échantillonnage** qui correspond à votre étude. Trois cartes (@fig-c4b-bayes) affichent $BF_{10}$, $BF_{01}$ et le logarithme de $BF_{10}$ ; les très grandes valeurs sont écrites en notation scientifique. Une phrase indique la force de la preuve selon l’échelle de @tbl-echelle-bf.
+:::
+
+![Le facteur de Bayes pour le tableau du mentorat (enquête : effectif total fixé).](images/c4b-bayes.png){#fig-c4b-bayes width="100%"}
+
+
+::: {.callout-tip}
+## À retenir
+
+Le facteur de Bayes compare deux hypothèses et peut soutenir l’indépendance, ce que la valeur-p ne peut pas faire. Choisissez le plan d’échantillonnage avant de regarder le résultat, et rapportez la valeur avec sa lecture : « $BF_{10}=2{,}4\times10^5$, une preuve extrême en faveur d’une association ».
+:::

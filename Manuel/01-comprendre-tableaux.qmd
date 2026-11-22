@@ -1,0 +1,65 @@
+# Comprendre un tableau de contingence {#sec-comprendre}
+
+## Partir d’une question de recherche {#sec-question}
+
+Un tableau de contingence répond à une question simple : **la distribution d’une variable qualitative change-t-elle selon les catégories d’une autre variable qualitative?** Il ne sert pas à résumer deux moyennes; il compare des effectifs répartis dans des catégories.
+
+Prenons une enquête fictive menée auprès de 200 personnes en recherche d’emploi. On veut examiner si la participation à un programme de mentorat est associée à l’insertion professionnelle six mois plus tard. Le tableau observé est le suivant.
+
+| Participation au mentorat | Insertion : oui | Insertion : non | Total |
+|---|---:|---:|---:|
+| Oui | 54 | 26 | 80 |
+| Non | 36 | 84 | 120 |
+| **Total** | **90** | **110** | **200** |
+
+: Tableau observé : mentorat et insertion professionnelle {#tbl-mentorat}
+
+Chaque cellule est une **fréquence conjointe**. Par exemple, 54 personnes ont participé au mentorat *et* ont obtenu une insertion. Les nombres placés en marge sont les **totaux marginaux** : 80 personnes ont participé au programme, quelle que soit leur situation d’insertion; 90 ont obtenu une insertion, quelle que soit leur participation.
+
+Dans un tableau $R \times C$, $R$ désigne le nombre de rangées et $C$ le nombre de colonnes. Le tableau @tbl-mentorat est un $2 \times 2$. L’application accepte aussi des tableaux plus grands, jusqu’à $6 \times 6$.
+
+## Lire le tableau avant de tester {#sec-lecture-initiale}
+
+Les effectifs bruts donnent un premier aperçu, mais ils ne suffisent pas lorsque les groupes ont des tailles différentes. Ici, 54 personnes insérées appartiennent au groupe mentoré et 36 au groupe non mentoré. Ce contraste pourrait paraître important; il faut toutefois se rappeler que les groupes comptent respectivement 80 et 120 personnes.
+
+La bonne question devient donc : **quelle proportion de chaque groupe a obtenu une insertion?** Les pourcentages de rangée, développés au chapitre @sec-frequences-residus, donneront 67,5 % dans le groupe mentoré contre 30,0 % dans le groupe non mentoré. C’est ce contraste de profils, et non la seule comparaison de 54 et 36, qui motive l’analyse.
+
+Avant tout calcul, observez aussi les totaux marginaux. Des groupes de tailles très différentes, une catégorie très rare ou une cellule à zéro peuvent influencer le choix de la procédure et la prudence de l’interprétation.
+
+## Ce que veut dire « indépendance » {#sec-independance}
+
+Deux variables sont statistiquement indépendantes lorsque connaître la catégorie de l’une ne modifie pas la distribution de l’autre. Dans notre exemple, cela voudrait dire que la probabilité d’insertion est la même chez les personnes mentorées et non mentorées, à la fluctuation d’échantillonnage près.
+
+Sous cette hypothèse, on peut calculer pour chaque cellule un effectif **attendu**. Il s’agit du nombre que l’on prévoirait si les deux variables n’étaient pas liées, tout en conservant les mêmes totaux de rangée et de colonne. L’analyse de contingence compare précisément le tableau observé à ce tableau attendu.
+
+::: {.callout-important}
+## Association n’est pas causalité
+
+Le tableau @tbl-mentorat pourrait montrer que mentorat et insertion sont associés. Il ne démontrerait pas, à lui seul, que le mentorat *cause* l’insertion. Les personnes qui se joignent volontairement au programme peuvent déjà différer des autres quant à leur motivation, leur expérience ou leur accès aux ressources. L’ordre temporel, le devis de recherche et les variables de confusion sont nécessaires pour soutenir une conclusion causale.
+:::
+
+## Dans l’application {#sec-app-premier-tableau}
+
+Tous les réglages se trouvent dans la barre latérale, à gauche (@fig-c1-saisie).
+
+1. Dans la liste **Exemple**, choisissez **Saisie libre**, puis réglez **Lignes (variable A)** et **Colonnes (variable B)** à 2.
+2. Dans **Nom de A**, inscrivez *Participation au mentorat* ; dans **Nom de B**, *Insertion professionnelle*.
+3. Dans **Catégories de A** et **Catégories de B**, inscrivez `Oui; Non`, puis saisissez les quatre effectifs du tableau @tbl-mentorat dans la grille.
+4. Laissez les deux variables **nominales** : « oui » et « non » ne forment pas, ici, une échelle ordonnée.
+5. Avant d’examiner une valeur-p, demandez-vous quel groupe devrait présenter la plus grande proportion d’insertion.
+
+![La barre latérale après la saisie du tableau du mentorat.](images/c1-saisie.png){#fig-c1-saisie width="55%"}
+
+
+Les résultats se mettent à jour dès qu’un effectif change : il n’y a pas de bouton à presser. La liste **Exemple** propose aussi des tableaux tout prêts (le Titanic, la couleur des cheveux et des yeux, la dégustation de thé de Fisher, etc.), utiles pour s’exercer.
+
+::: {.callout-tip}
+## À retenir
+
+Un tableau de contingence ne répond pas d’abord à « y a-t-il un effet? », mais à « comment les catégories se répartissent-elles ensemble? ». La lecture du tableau, puis des pourcentages, précède toujours le test.
+:::
+
+## Vérifiez votre compréhension {#sec-verifier-comprendre}
+
+Dans le tableau @tbl-mentorat, identifiez une fréquence conjointe et un total marginal. Pourquoi 54 contre 36 ne permet-il pas, à lui seul, de conclure que le mentorat est associé à l’insertion? Répondez avant de passer au chapitre suivant.
+

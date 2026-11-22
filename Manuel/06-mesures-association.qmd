@@ -1,0 +1,91 @@
+# Mesurer la force de l’association {#sec-mesures-association}
+
+## Une valeur-p ne mesure pas l’ampleur {#sec-p-et-ampleur}
+
+La valeur-p dépend notamment de la taille de l’échantillon. Une association minuscule peut être statistiquement détectable dans un très grand échantillon; une association utile peut demeurer incertaine dans un petit échantillon. Une mesure de force d’association complète donc le test, mais elle ne le remplace pas : elle décrit l’intensité du lien observé selon une échelle donnée.
+
+Le choix de la mesure dépend de deux éléments : la dimension du tableau et la nature — nominale ou ordinale — des variables. Ne choisissez pas l’indice le plus spectaculaire; choisissez celui dont l’échelle correspond à la question.
+
+## Variables nominales {#sec-mesures-nominales}
+
+Pour un tableau $2\times2$, le coefficient $\phi$ est directement lié au $\chi^2$ :
+
+$$\phi=\sqrt{\frac{\chi^2}{n}}. $$ {#eq-phi}
+
+Dans @tbl-mentorat, $\phi=\sqrt{27{,}27/200}=0{,}369$. Lorsque le tableau comporte plus de deux rangées ou colonnes, le **V de Cramér** généralise cette idée :
+
+$$V=\sqrt{\frac{\chi^2}{n\min(R-1,C-1)}}. $$ {#eq-cramer-v}
+
+Il varie entre 0 et 1 : 0 correspond à l’absence d’association et les valeurs plus grandes indiquent une association plus marquée. Dans un $2\times2$, $V=\phi$; notre exemple donne donc $V=0{,}369$. Le V atteint 1 lorsque chaque catégorie de la variable qui en compte le plus correspond à une seule catégorie de l’autre.
+
+Pour situer une valeur, l’application utilise les repères de Cohen [-@cohen1988] : $w=\sqrt{\chi^2/n}$ vaut 0,1, 0,3 et 0,5 pour une association petite, moyenne et grande. Ramenés à l’échelle de V, ces repères deviennent $0{,}1/\sqrt{m-1}$, $0{,}3/\sqrt{m-1}$ et $0{,}5/\sqrt{m-1}$, où $m$ est le plus petit nombre de catégories. Pour un $2\times2$, ce sont 0,10, 0,30 et 0,50 : le V de 0,369 du mentorat correspond à une association moyenne. Pour un tableau $3\times3$, ce sont 0,07, 0,21 et 0,35. Un même V signale donc une association plus marquée dans un grand tableau.
+
+L’application présente aussi le coefficient de contingence $C$ et le $T$ de Tschuprow. $C$ augmente avec l’association, mais son maximum dépend de la dimension du tableau; il est donc moins commode pour comparer des tableaux de tailles différentes. $T$ est proche de $V$ et lui est égal dans un tableau carré. Leur présence est utile pour explorer, mais le V de Cramér constitue généralement le rapport le plus lisible pour une association nominale dans un tableau quelconque.
+
+Pour un $2\times2$, le **Q de Yule** est une transformation de l’OR, $Q=(OR-1)/(OR+1)$. Il varie de $-1$ à $+1$ et garde le sens de la relation. Il est surtout pertinent lorsque le rapport de cotes est lui-même le centre de l’interprétation. Il vaut toutefois $\pm1$ dès qu’une case est vide, même si la relation est loin d’être parfaite. Le **Y de Yule**, $Y=(\sqrt{ad}-\sqrt{bc})/(\sqrt{ad}+\sqrt{bc})$, est moins extrême. Pour le mentorat, $Q=0{,}658$ et $Y=0{,}375$.
+
+## Prédire une variable à partir de l’autre {#sec-mesures-pre}
+
+Une autre famille d’indices répond à une question de **prédiction** : de combien diminue l’erreur quand on connaît l’autre variable ? Ces indices sont **asymétriques** : prédire l’insertion à partir du mentorat n’est pas prédire le mentorat à partir de l’insertion.
+
+- Le **lambda** de Goodman et Kruskal [-@goodman1954] prédit toujours la catégorie la plus fréquente (le mode). Sans connaître le mentorat, on prédirait « non-insertion » pour tous et on se tromperait 90 fois sur 200. En prédisant « insertion » chez les mentorés et « non-insertion » chez les autres, on se trompe $26+36=62$ fois. L’erreur diminue de $(90-62)/90=0{,}311$. Dans l’autre sens, $\lambda=0{,}225$.
+- Le **tau** de Goodman et Kruskal prédit au hasard selon les proportions ; il vaut ici 0,136. Il ne faut pas le confondre avec le tau de Kendall, qui est un indice ordinal.
+- Le **coefficient d’incertitude** $U$ de Theil mesure la part de l’entropie (en bits) de la variable prédite qu’explique l’autre variable, à l’aide de l’**information mutuelle** ; il vaut ici 0,101.
+
+Le lambda peut valoir 0 alors que les variables sont liées : il suffit que le mode soit le même dans toutes les catégories de la variable explicative. Les profils et le V restent donc indispensables.
+
+## Quand les catégories sont ordonnées {#sec-mesures-ordinales}
+
+Lorsque les deux variables sont ordinales, l’ordre apporte une information que $\chi^2$ et V de Cramér ignorent. Considérez le tableau fictif suivant :
+
+| Intensité du suivi | Satisfaction faible | Satisfaction moyenne | Satisfaction élevée |
+|---|---:|---:|---:|
+| Faible | 31 | 29 | 10 |
+| Moyenne | 18 | 34 | 28 |
+| Élevée | 10 | 25 | 35 |
+
+: Exemple ordinal : intensité du suivi et satisfaction {#tbl-ordinal}
+
+Les cellules tendent de la partie supérieure gauche vers la partie inférieure droite : une intensité plus élevée est associée à une satisfaction plus élevée. Le V de Cramér vaut 0,246, mais il ne dit rien de cette direction. Les indices fondés sur les paires **concordantes** et **discordantes** — gamma de Goodman–Kruskal, tau de Kendall et $d$ de Somers — résument cette tendance directionnelle.
+
+- **Gamma** compare les paires concordantes aux discordantes et ignore les égalités; il peut donc paraître plus fort lorsqu’il y a beaucoup d’égalités.
+- Les **tau de Kendall** tiennent compte, selon leur version, des égalités dans les rangées et les colonnes.
+- Le **$d$ de Somers** est asymétrique : il est utile lorsqu’on veut traiter une variable comme réponse ordinale et l’autre comme prédicteur ordonné.
+
+Pour @tbl-ordinal, $\gamma=0{,}448$, $\tau_b=0{,}305$, $\tau_c=0{,}302$ et $d=0{,}303$ si la satisfaction est la variable dépendante. Gamma est le plus élevé parce qu’il ignore les nombreuses paires à égalité ; le tau-b convient aux tableaux carrés, le tau-c aux tableaux rectangulaires.
+
+Une valeur positive signifie que les catégories élevées de l’une tendent à accompagner les catégories élevées de l’autre, selon l’ordre déclaré. Une valeur négative signifie l’inverse. Cet énoncé n’a de sens que si l’ordre des libellés reflète réellement l’échelle conceptuelle.
+
+## Une variable nominale et une variable ordinale {#sec-nominale-ordinale}
+
+Les indices ordinaux supposent que **les deux** variables sont ordonnées : changer l’ordre des catégories nominales en changerait le signe et la valeur. Le V de Cramér reste valable, mais il ignore l’ordre de la variable ordinale. Une meilleure démarche compare la **position** de chaque groupe nominal sur l’échelle ordinale, à l’aide des **rangs moyens**.
+
+Prenons l’exemple « Mode de participation et satisfaction » proposé par l’application : 120 personnes inscrites à une formation en présence, en mode hybride ou à distance déclarent une satisfaction faible, moyenne ou élevée. Toutes les personnes de satisfaction faible partagent le même rang moyen, de même pour les deux autres catégories ; on calcule ensuite le rang moyen de chaque groupe. On obtient 74,0 en présence, 59,8 en hybride et 47,8 à distance : la satisfaction diminue avec l’éloignement. Le **test de Kruskal-Wallis**, corrigé pour les nombreuses égalités, donne $H(2)=14{,}61$, $p<0{,}001$. Sa taille d’effet, $\varepsilon^2=H/(n-1)=0{,}123$, est la part de la variabilité des rangs liée aux groupes. Le V de Cramér vaut 0,249 (@fig-c6-kw).
+
+![Rangs moyens et test de Kruskal-Wallis pour l’exemple « Mode de participation et satisfaction ».](images/c6-kw.png){#fig-c6-kw width="100%"}
+
+
+## Une grille de décision {#sec-choix-mesure}
+
+| Situation | Mesure à privilégier | Complément utile |
+|---|---|---|
+| Deux variables nominales, tableau $2\times2$ | $\phi$ ou V de Cramér | RR/OR si les rangées décrivent une exposition |
+| Deux variables nominales, tableau plus grand | V de Cramér | Pourcentages et résidus |
+| Deux variables ordinales | Gamma, tau ou $d$ de Somers | $\chi^2$, pourcentages de rangée et résidus |
+| Une variable ordinale, une nominale | Rangs moyens et test de Kruskal-Wallis ($\varepsilon^2$) | V de Cramér et profils ; jamais gamma ni tau |
+
+## Interpréter dans le contexte {#sec-interpreter-ampleur}
+
+Les repères génériques de faible, modérée et forte association peuvent aider à se situer, mais ne constituent pas des verdicts. Une valeur de $V=0{,}10$ peut être importante pour une politique touchant des milliers de personnes; une valeur plus élevée peut être peu utile si elle ne change aucune décision. Demandez toujours : le contraste observé est-il substantiellement pertinent, cohérent avec les pourcentages et suffisamment précis pour le contexte?
+
+::: {.callout-note}
+## Dans l’application
+
+L’onglet **Théorie > Mesures d’association** (@fig-c6-mesures) adapte son contenu au niveau de mesure déclaré pour chaque variable (boutons **Nominale** et **Ordinale** de la barre latérale). On y trouve toujours les mesures fondées sur le $\chi^2$ ($\phi$, V, T, C), avec les repères de Cohen calculés pour le tableau, et les indices de prédiction (lambda, tau de Goodman et Kruskal, information mutuelle, $U$). S’ajoutent Q et Y de Yule pour un $2\times2$, gamma, les tau de Kendall et de Stuart, le $d$ de Somers et le test de tendance $M^2$ pour deux variables ordinales, et les rangs moyens et le test de Kruskal-Wallis pour une variable nominale et une variable ordinale.
+
+Pour @tbl-mentorat, retenez V de Cramér et, si la question compare effectivement deux risques, RR ou OR. Pour @tbl-ordinal, déclarez les deux variables comme ordinales avant d’interpréter gamma, tau ou Somers.
+:::
+
+![Le début de l’onglet Théorie > Mesures d’association pour le tableau du mentorat.](images/c6-mesures.png){#fig-c6-mesures width="100%"}
+
+

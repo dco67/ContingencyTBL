@@ -1,0 +1,74 @@
+.cover-page {
+  position: relative;
+  width: min(100%, 940px);
+  margin: 0 auto 2.5rem;
+  overflow: hidden;
+  background: #082a43;
+  box-shadow: 0 16px 38px rgba(5, 24, 38, 0.24);
+}
+
+.cover-page > p {
+  margin: 0;
+}
+
+.cover-page figure {
+  margin: 0;
+}
+
+.cover-page img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cover-copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10% 9% 8%;
+  color: #fffdf6;
+  text-shadow: 0 2px 9px rgba(0, 0, 0, 0.34);
+}
+
+.cover-kicker {
+  font-size: clamp(0.66rem, 1.3vw, 0.9rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #e6bd68;
+}
+
+.cover-title {
+  max-width: 78%;
+  margin: 0.7rem 0 0;
+  color: #fffdf6;
+  font-size: clamp(2.15rem, 6vw, 4.7rem);
+  font-weight: 700;
+  line-height: 0.97;
+  letter-spacing: -0.04em;
+}
+
+.cover-subtitle {
+  max-width: 73%;
+  margin-top: 1rem;
+  font-size: clamp(0.9rem, 2.15vw, 1.45rem);
+  line-height: 1.3;
+}
+
+.cover-author {
+  margin-top: auto;
+  font-size: clamp(0.82rem, 1.8vw, 1.15rem);
+  line-height: 1.55;
+  letter-spacing: 0.025em;
+}
+
+@media (max-width: 560px) {
+  .cover-copy {
+    padding: 9% 8% 7%;
+  }
+
+  .cover-title,
+  .cover-subtitle {
+    max-width: 88%;
+  }
+}
