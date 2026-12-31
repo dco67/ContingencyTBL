@@ -3,6 +3,8 @@ project:
   output-dir: _book
 
 book:
+  sidebar:
+    header: "[🖥️ Ouvrir l’application](https://shiny.dcstats.org/ContingencyTBL/){.lien-app target=\"_blank\" style=\"display: inline-block; font-size: 1.05rem; font-weight: 600; line-height: 1.4; padding: .45rem .8rem; border-radius: .4rem; background: #0a58ca; color: #fff; text-decoration: none;\"}"
   title: "Tableaux de contingence"
   subtitle: "Décrire, tester et interpréter l’association entre deux variables qualitatives"
   author: "Daniel Coulombe, Ph. D."

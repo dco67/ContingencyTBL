@@ -147,6 +147,12 @@ La **graine aléatoire** permet de reproduire les calculs simulés. Conservez au
 
 Indiquez le tableau utilisé, les catégories et leur ordre, les niveaux de mesure, le plan d’échantillonnage éventuel, ainsi que les étapes qui déclenchent le problème. Pour une simulation, ajoutez la graine et le nombre de répétitions. Les informations de session R peuvent être obtenues avec `sessionInfo()`.
 
+## Licence
+
+Code de l’application : GPL-3.0. Voir le fichier `LICENSE`.
+
+Manuel (dossier `Manuel/`) : [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr). Vous pouvez le copier, l’adapter et le distribuer à des fins non commerciales, en citant l’auteur et en partageant vos adaptations sous la même licence.
+
 ## Auteur
 
 **Daniel Coulombe — DCStats**

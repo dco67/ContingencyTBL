@@ -91,11 +91,24 @@ ui <- fluidPage(
             tags$script(type = "text/x-mathjax-config", HTML(mathjax_cfg))),
   withMathJax(),
 
-  div(class = "hero-banner",
+  div(class = "hero-banner avec-manuel",
       div(class = "hero-kicker", "Relations entre variables qualitatives — inférence"),
       h1(class = "hero-title", "Analyse de tableaux de contingence"),
       div(class = "hero-subtitle",
-          "Khi-deux, rapport de vraisemblance, test exact de Fisher, rapport de cotes, mesures d'association, facteur de Bayes")),
+          "Khi-deux, rapport de vraisemblance, test exact de Fisher, rapport de cotes, mesures d'association, facteur de Bayes"),
+      # Lien vers le manuel
+      tags$head(tags$style(HTML("
+  a.lien-manuel { display: inline-block; padding: 8px 20px !important; border: 2px solid #0d6efd !important; border-radius: 8px !important;
+    background: #fff !important; color: #0a58ca !important; font-size: 19px; font-weight: 600; line-height: 1.4; white-space: nowrap; text-decoration: none; }
+  a.lien-manuel:hover, a.lien-manuel:focus { background: #0d6efd !important; color: #fff !important; }
+  @media (max-width: 600px) { a.lien-manuel { padding: 6px 9px !important; font-size: 16px; } }
+  .avec-manuel { position: relative; }
+  .avec-manuel a.lien-manuel { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); border-color: #fff !important; text-shadow: none; }
+  @media (max-width: 900px) { .avec-manuel a.lien-manuel { position: static; transform: none; margin-top: 12px; } }
+"))),
+      tags$a("📖 Manuel", class = "lien-manuel", target = "_blank", rel = "noopener",
+        title = "Ouvrir le manuel : Tableaux de contingence",
+        href = "https://dcstats.org/ContingencyTBL/")),
 
   sidebarLayout(
     sidebarPanel(
@@ -314,9 +327,9 @@ server <- function(input, output, session) {
         "et quelle est son intensité ?"),
       p("La description elle-même (profils, mosaïque, choix d'un indice selon le niveau de mesure) est traitée en détail dans l'application ",
         tags$a(href = "https://shiny.dcstats.org/TabCroises/", target = "_blank", "Tableaux croisés et groupes", .noWS = "after"), ". ",
-        "La théorie se trouve au chapitre 11 du manuel ",
-        tags$a(href = "https://dcstats.org/proportions-multiples-et-tableaux-de-contingence.html", target = "_blank",
-               "Probabilités et statistiques", .noWS = "after"), "."),
+        "La théorie se trouve dans le manuel ",
+        tags$a(href = "https://dcstats.org/ContingencyTBL/", target = "_blank",
+               "Tableaux de contingence", .noWS = "after"), "."),
       h3("Le tableau de bord"),
       tags$ul(
         li(strong("Exemple"), " charge un tableau tout prêt, avec le nom et le niveau de mesure des variables. Choisissez « Saisie libre » pour partir d'un tableau vide."),
